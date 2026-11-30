@@ -15,3 +15,9 @@
 body {
   background-color: var(--color-gray-900) !important;
 }
+
+@media (max-width: 768px) {
+  :root {
+    --layout-padding-x: 16px;
+  }
+}

@@ -52,3 +52,9 @@
   gap: 4px;
   padding-top: 8px;
 }
+
+@media (max-width: 768px) {
+  .x-axis-skeleton:nth-child(odd) {
+    display: none !important;
+  }
+}

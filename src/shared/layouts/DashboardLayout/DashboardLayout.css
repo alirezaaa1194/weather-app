@@ -12,3 +12,9 @@
   margin: 0 auto;
   padding: 28px var(--layout-padding-x);
 }
+
+@media (max-width: 768px) {
+  .main {
+    padding: 16px var(--layout-padding-x);
+  }
+}
