@@ -1,0 +1,49 @@
+.week-item {
+  height: 100%;
+  background-color: var(--color-gray-100);
+  max-width: 104px;
+  border-radius: 24px;
+  padding: 22px 16px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  user-select: none;
+}
+
+.week-item:active {
+  cursor: pointer;
+}
+
+.week-day-label {
+  color: var(--color-gray-400);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+
+.week-day-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  margin: auto;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, #36363600, #7e7e7e, #36363600);
+}
+
+.temp-pic {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+}
+
+.week-temp-label {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-gray-400);
+}

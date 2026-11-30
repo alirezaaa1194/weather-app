@@ -1,0 +1,17 @@
+@import url("./colors.css");
+@import url("./typography.css");
+
+:root {
+  --layout-max-width: 1780px;
+  --layout-padding-x: 24px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-gray-900) !important;
+}

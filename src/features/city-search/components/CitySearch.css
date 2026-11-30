@@ -1,0 +1,29 @@
+.city-autocomplete .MuiOutlinedInput-root {
+  width: 295px;
+  border-radius: 4px;
+}
+
+.city-autocomplete .MuiOutlinedInput-notchedOutline {
+  color: var(--color-gray-a300) !important;
+  border-color: var(--color-gray-a300) !important;
+}
+
+.city-autocomplete .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--color-primary-500) !important;
+}
+
+.city-autocomplete .MuiInputLabel-root.Mui-focused {
+  color: var(--color-primary-500);
+}
+
+.MuiAutocomplete-popper .MuiPaper-root {
+  background-color: var(--color-gray-a200) !important;
+  margin-top: 6px;
+  border-radius: 8px !important;
+}
+
+@media (max-width: 768px) {
+  .city-autocomplete .MuiOutlinedInput-root {
+    width: 200px;
+  }
+}

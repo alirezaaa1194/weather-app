@@ -1,0 +1,22 @@
+.my-swiper {
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.my-swiper .swiper-wrapper {
+  height: 100%;
+}
+
+.my-swiper .swiper-slide {
+  height: 100%;
+  display: flex;
+}
+
+.week-item {
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}

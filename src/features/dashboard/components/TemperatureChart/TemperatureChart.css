@@ -1,0 +1,54 @@
+.chart-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.chart-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 100%;
+  color: var(--color-gray-a500);
+}
+
+.chart-wrapper {
+  width: 100%;
+  flex-grow: 1;
+}
+
+.chart-skeleton {
+  direction: ltr;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.chart-skeleton-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 30px;
+}
+
+.chart-skeleton-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-skeleton-content > .MuiSkeleton-root {
+  flex: 1;
+  height: auto;
+  border-radius: 8px;
+}
+
+.chart-skeleton-x-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding-top: 8px;
+}
