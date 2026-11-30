@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { AppLanguageType } from "@/types";
 import { useTemperatureChart } from "./useTemperatureChart";
 import TemperatureChartLoding from "./state/TemperatureChartLoding";
-import TemperatureChartError from "./state/TemperatureChartError";
+import ErrorAlert from "@/shared/components/ErrorAlert/ErrorAlert";
 import "./TemperatureChart.css";
 
 export default function TemperatureChart() {
@@ -14,12 +14,11 @@ export default function TemperatureChart() {
   return (
     <div className="chart-container">
       <h5 className="chart-title">{t("dashboard.chart.title")}</h5>
-
       <div className="chart-wrapper">
         {isPending ? (
           <TemperatureChartLoding />
         ) : isError ? (
-          <TemperatureChartError refetch={refetch} />
+          <ErrorAlert refetch={refetch} title={t("common.error")} description={t("dashboard.weather.error")} />
         ) : data.length === 0 ? (
           <div className="chart-status">{t("dashboard.weather.noData")}</div>
         ) : (

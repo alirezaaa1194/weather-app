@@ -4,7 +4,7 @@ import { use, useState } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useCitySearch } from "../hooks/useCitySearch";
 import { saveCurrentCityInLocalStorage } from "../services/city-search.services";
-import { CityContext } from "../../../contexts/cityContext/cityContext";
+import { CityContext } from "@/contexts/cityContext/cityContext";
 import type { CityType } from "@/types";
 import "./CitySearch.css";
 

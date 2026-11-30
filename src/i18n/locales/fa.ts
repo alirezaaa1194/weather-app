@@ -4,6 +4,7 @@ export const faLocales: typeof enLocales = {
   common: {
     retry: "تلاش دوباره",
     loading: "در حال بارگذاری...",
+    error: "خطا",
     today: "امروز",
   },
   auth: {

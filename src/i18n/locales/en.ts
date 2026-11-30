@@ -2,6 +2,7 @@ export const enLocales = {
   common: {
     retry: "Retry",
     loading: "Loading...",
+    error: "Error",
     today: "Today",
   },
   auth: {

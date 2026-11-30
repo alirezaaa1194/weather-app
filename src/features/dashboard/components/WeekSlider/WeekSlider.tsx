@@ -3,17 +3,17 @@ import WeekTempItem from "./WeekTempItem/WeekTempItem";
 import { useTranslation } from "react-i18next";
 import { useWeatherForecast } from "./useWeekSlider";
 import WeekSliderLoading from "./state/WeekSliderLoading";
-import WeekSliderError from "./state/WeekSliderError";
+import ErrorAlert from "@/shared/components/ErrorAlert/ErrorAlert";
 import "swiper/css";
 import "./WeekSlider.css";
 
 export default function WeekSlider() {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
 
   const { data = [], isPending, isError, refetch } = useWeatherForecast();
 
   if (isError) {
-    return <WeekSliderError refetch={refetch} />;
+    return <ErrorAlert refetch={refetch} title={t("common.error")} description={t("dashboard.weather.error")} />;
   }
 
   return (
