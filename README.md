@@ -2,7 +2,7 @@
 
 A responsive weather application built with **React, TypeScript, and Vite**, featuring weather information, city selection, internationalization, and a feature-based architecture.
 
-**Live Demo:** [weather-app.vercel.app](https://weather-app.vercel.app/)
+**Live Demo:** [weather-app.vercel.app](https://weather-app-six-zeta-98.vercel.app/)
 
 **GitHub Repository:** [github.com/alirezaaa1194/weather-app](https://github.com/alirezaaa1194/weather-app)
 
