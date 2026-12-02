@@ -6,7 +6,6 @@ import { useCitySearch } from "../hooks/useCitySearch";
 import { saveCurrentCityInLocalStorage } from "../services/city-search.services";
 import { CityContext } from "@/contexts/cityContext/cityContext";
 import type { CityType } from "@/types";
-import "./CitySearch.css";
 
 function CitySearch() {
   const { t } = useTranslation();
@@ -16,31 +15,60 @@ function CitySearch() {
   const { setSelectedCity } = use(CityContext);
 
   return (
-    <div className="search">
-      <Autocomplete
-        className="city-autocomplete"
-        disablePortal
-        size="small"
-        options={data}
-        loading={isFetching}
-        inputValue={searchValue}
-        onInputChange={(_, newValue) => {
-          setSearchValue(newValue);
-        }}
-        getOptionLabel={(option: any) => `${option.name}, ${option.country}`}
-        isOptionEqualToValue={(option, value) => option.lat === value.lat && option.lon === value.lon}
-        filterOptions={(options) => options}
-        noOptionsText={t("layout.header.noData")}
-        loadingText={t("layout.header.loading")}
-        renderInput={(params) => <TextField {...params} label={t("layout.header.search")} />}
-        onChange={(_, newValue) => {
-          if (newValue) {
-            setSelectedCity(newValue as CityType);
-            saveCurrentCityInLocalStorage(newValue as CityType);
-          }
-        }}
-      />
-    </div>
+    <Autocomplete
+      disablePortal
+      size="small"
+      options={data}
+      loading={isFetching}
+      inputValue={searchValue}
+      onInputChange={(_, newValue) => {
+        setSearchValue(newValue);
+      }}
+      getOptionLabel={(option: CityType) => `${option.name}, ${option.country}`}
+      isOptionEqualToValue={(option, value) => option.lat === value.lat && option.lon === value.lon}
+      filterOptions={(options) => options}
+      noOptionsText={t("layout.header.noData")}
+      loadingText={t("layout.header.loading")}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          label={t("layout.header.search")}
+          sx={{
+            width: 295,
+            "@media (max-width:768px)": {
+              width: 200,
+            },
+            "& .MuiOutlinedInput-root": {
+              borderRadius: "4px",
+            },
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: (theme) => theme.vars.palette.app.gray.a300,
+            },
+            "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderColor: (theme) => theme.vars.palette.app.primary,
+            },
+            "& .MuiInputLabel-root.Mui-focused": {
+              color: (theme) => theme.vars.palette.app.primary,
+            },
+          }}
+        />
+      )}
+      onChange={(_, newValue) => {
+        if (newValue) {
+          setSelectedCity(newValue as CityType);
+          saveCurrentCityInLocalStorage(newValue as CityType);
+        }
+      }}
+      slotProps={{
+        paper: {
+          sx: {
+            backgroundColor: (theme) => theme.vars.palette.app.gray.a200,
+            marginTop: "6px",
+            borderRadius: "8px",
+          },
+        },
+      }}
+    />
   );
 }
 

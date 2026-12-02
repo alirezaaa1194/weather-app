@@ -1,6 +1,7 @@
+import { Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { getWeatherIcon } from "../WeekSlider.services";
-import "./WeekTempItem.css";
+import WeekItemCard from "./WeekItemCard";
 import type { WeekTempItemProps } from "./WeekTempItem.types";
 
 function WeekTempItem({ date, weatherCode, maxTemp, isToday }: WeekTempItemProps) {
@@ -13,11 +14,37 @@ function WeekTempItem({ date, weatherCode, maxTemp, isToday }: WeekTempItemProps
   }).format(new Date(`${date}T12:00:00Z`));
 
   return (
-    <div className="week-item">
-      <h6 className="week-day-label">{isToday ? t("common.today") : dayName}</h6>
-      <img src={WeatherIcon} alt="sun cloud" className="temp-pic" />
-      <h6 className="week-temp-label">{maxTemp}°C</h6>
-    </div>
+    <WeekItemCard>
+      <Typography
+        component="h6"
+        variant="body2"
+        sx={{
+          color: (theme) => theme.vars.palette.app.gray[400],
+          fontSize: 14,
+          fontWeight: 500,
+          lineHeight: "normal",
+          letterSpacing: "normal",
+          position: "relative",
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: "-14px",
+            margin: "auto",
+            width: "100%",
+            height: 2,
+            background: "linear-gradient(to right, #36363600, #7e7e7e, #36363600)",
+          },
+        }}
+      >
+        {isToday ? t("common.today") : dayName}
+      </Typography>
+      <Box component="img" src={WeatherIcon} alt="sun cloud" sx={{ width: 70, height: 70, objectFit: "cover" }} />
+      <Typography component="h6" variant="subtitle1" sx={{ fontSize: 18, fontWeight: 500, lineHeight: "normal", letterSpacing: "normal", color: (theme) => theme.vars.palette.app.gray[400] }}>
+        {maxTemp}°C
+      </Typography>
+    </WeekItemCard>
   );
 }
 

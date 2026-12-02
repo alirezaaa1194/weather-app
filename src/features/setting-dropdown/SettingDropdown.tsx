@@ -1,13 +1,43 @@
-import { Button, Divider, Menu, MenuItem, ToggleButton, ToggleButtonGroup, useColorScheme, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions } from "@mui/material";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Divider,
+  IconButton,
+  Menu,
+  MenuItem,
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+  useColorScheme,
+} from "@mui/material";
 import { DarkModeOutlined, LightModeOutlined, LogoutOutlined, SettingsOutlined } from "@mui/icons-material";
+import type { Theme } from "@mui/material/styles";
 import { use, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { AppLanguageType } from "@/types";
 import { changeLanguage } from "i18next";
 import { logout } from "@/features/auth/services/auth.services";
 import { useNavigate } from "react-router";
-import "./SettingDropdown.css";
 import { UserContext } from "../../contexts/userContext/userContext";
+
+const toggleButtonGroupSx = (theme: Theme) => ({
+  width: "100%",
+  "& .MuiToggleButton-root": {
+    color: theme.vars.palette.app.surfaceNeutral,
+    borderColor: theme.vars.palette.app.surfaceNeutral,
+    gap: 1,
+  },
+  "& .MuiToggleButton-root.Mui-selected": {
+    color: theme.vars.palette.app.info,
+    borderColor: theme.vars.palette.app.info,
+    background: "none",
+  },
+});
 
 function SettingDropdown() {
   const { t, i18n } = useTranslation();
@@ -29,15 +59,37 @@ function SettingDropdown() {
   const handleLogout = () => {
     setLogoutDialogOpen(false);
     logout();
-    setUser(null)
+    setUser(null);
     navigate("/login");
   };
 
   return (
-    <div className="setting">
-      <Button variant="outlined" className={`dropdown-btn ${open ? "active" : ""}`} onClick={handleClick} aria-controls={open ? "settings-menu" : undefined} aria-haspopup="true" aria-expanded={open ? "true" : undefined}>
+    <>
+      <IconButton
+        onClick={handleClick}
+        aria-controls={open ? "settings-menu" : undefined}
+        aria-haspopup="true"
+        aria-expanded={open ? "true" : undefined}
+        sx={(theme) => ({
+          width: 40,
+          height: 40,
+          borderRadius: "8px",
+          border: "1px solid",
+          color: open ? theme.vars.palette.app.primary : theme.vars.palette.app.gray.a300,
+          borderColor: open ? theme.vars.palette.app.primary : theme.vars.palette.app.gray.a300,
+          ...(open && {
+            backgroundColor: "#cfedfa",
+            "&:hover": {
+              backgroundColor: "#cfedfa",
+            },
+            "&:active": {
+              backgroundColor: "#cfedfa",
+            },
+          }),
+        })}
+      >
         <SettingsOutlined />
-      </Button>
+      </IconButton>
       <Menu
         id="settings-menu"
         anchorEl={anchorEl}
@@ -51,9 +103,30 @@ function SettingDropdown() {
           vertical: "top",
           horizontal: "right",
         }}
+        slotProps={{
+          paper: {
+            sx: {
+              backgroundColor: (theme) => theme.vars.palette.app.gray.a200,
+              borderRadius: "8px",
+              width: 220,
+              marginTop: "6px",
+              padding: "0 16px",
+            },
+          },
+        }}
       >
-        <div className="dropdown-item">
-          <span className="dropdown-item-label">{t("layout.header.mode")}</span>
+        <Stack spacing={0.75}>
+          <Typography
+            component="span"
+            variant="body1"
+            sx={{
+              lineHeight: "150%",
+              letterSpacing: "normal",
+              color: (theme) => theme.vars.palette.app.gray[600],
+            }}
+          >
+            {t("layout.header.mode")}
+          </Typography>
           <ToggleButtonGroup
             exclusive
             fullWidth
@@ -62,7 +135,7 @@ function SettingDropdown() {
             onChange={(_, value) => {
               if (value !== null) setMode(value);
             }}
-            className="mode-toggle"
+            sx={toggleButtonGroupSx}
           >
             <ToggleButton value="light">
               <LightModeOutlined />
@@ -73,10 +146,20 @@ function SettingDropdown() {
               {t("layout.header.dark")}
             </ToggleButton>
           </ToggleButtonGroup>
-        </div>
-        <Divider orientation="horizontal" className="dropdown-divider" />
-        <div className="dropdown-item">
-          <span className="dropdown-item-label">{t("layout.header.language")}</span>
+        </Stack>
+        <Divider sx={{ my: 1.5 }} />
+        <Stack spacing={0.75}>
+          <Typography
+            component="span"
+            variant="body1"
+            sx={{
+              lineHeight: "150%",
+              letterSpacing: "normal",
+              color: (theme) => theme.vars.palette.app.gray[600],
+            }}
+          >
+            {t("layout.header.language")}
+          </Typography>
           <ToggleButtonGroup
             exclusive
             fullWidth
@@ -86,19 +169,32 @@ function SettingDropdown() {
               if (!value) return;
               changeLanguage(value);
             }}
-            className="mode-toggle"
+            sx={toggleButtonGroupSx}
           >
             <ToggleButton value="en">EN</ToggleButton>
             <ToggleButton value="fa">FA</ToggleButton>
           </ToggleButtonGroup>
-        </div>
-        <Divider orientation="horizontal" className="dropdown-divider" />
-        <MenuItem onClick={() => setLogoutDialogOpen(true)} className="menu-item">
+        </Stack>
+        <Divider sx={{ my: 1.5 }} />
+        <MenuItem onClick={() => setLogoutDialogOpen(true)} sx={{ height: 36, borderRadius: "4px", gap: 0.5 }}>
           <LogoutOutlined />
           {t("layout.header.exit")}
         </MenuItem>
       </Menu>
-      <Dialog open={logoutDialogOpen} onClose={() => setLogoutDialogOpen(false)} maxWidth="xs" fullWidth className="logout-dialog">
+      <Dialog
+        open={logoutDialogOpen}
+        onClose={() => setLogoutDialogOpen(false)}
+        maxWidth="xs"
+        fullWidth
+        slotProps={{
+          paper: {
+            sx: {
+              backgroundColor: (theme) => theme.vars.palette.app.gray.a200,
+              color: (theme) => theme.vars.palette.app.gray[400],
+            },
+          },
+        }}
+      >
         <DialogTitle>{t("layout.header.logoutDialogTitle")}</DialogTitle>
         <DialogContent>
           <DialogContentText>{t("layout.header.logoutDialogText")}</DialogContentText>
@@ -110,7 +206,7 @@ function SettingDropdown() {
           </Button>
         </DialogActions>
       </Dialog>
-    </div>
+    </>
   );
 }
 

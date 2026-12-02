@@ -1,10 +1,10 @@
+import { Box, Stack, Typography } from "@mui/material";
 import { CartesianGrid, Tooltip, XAxis, YAxis, ResponsiveContainer, AreaChart, Area } from "recharts";
 import { useTranslation } from "react-i18next";
 import type { AppLanguageType } from "@/types";
 import { useTemperatureChart } from "./useTemperatureChart";
 import TemperatureChartLoding from "./state/TemperatureChartLoding";
 import ErrorAlert from "@/shared/components/ErrorAlert/ErrorAlert";
-import "./TemperatureChart.css";
 
 export default function TemperatureChart() {
   const { t, i18n } = useTranslation();
@@ -12,15 +12,27 @@ export default function TemperatureChart() {
   const { data = [], isPending, isError, refetch } = useTemperatureChart(i18n.resolvedLanguage as AppLanguageType);
 
   return (
-    <div className="chart-container">
-      <h5 className="chart-title">{t("dashboard.chart.title")}</h5>
-      <div className="chart-wrapper">
+    <Stack spacing={4.5} sx={{ height: "100%" }}>
+      <Typography
+        component="h5"
+        variant="h6"
+        sx={{
+          fontSize: 18,
+          fontWeight: 700,
+          lineHeight: "100%",
+          letterSpacing: "normal",
+          color: (theme) => theme.vars.palette.app.gray.a500,
+        }}
+      >
+        {t("dashboard.chart.title")}
+      </Typography>
+      <Box sx={{ width: "100%", flexGrow: 1 }}>
         {isPending ? (
           <TemperatureChartLoding />
         ) : isError ? (
           <ErrorAlert refetch={refetch} title={t("common.error")} description={t("dashboard.weather.error")} />
         ) : data.length === 0 ? (
-          <div className="chart-status">{t("dashboard.weather.noData")}</div>
+          <Box>{t("dashboard.weather.noData")}</Box>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
@@ -53,7 +65,7 @@ export default function TemperatureChart() {
             </AreaChart>
           </ResponsiveContainer>
         )}
-      </div>
-    </div>
+      </Box>
+    </Stack>
   );
 }

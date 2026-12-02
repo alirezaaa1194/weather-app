@@ -1,4 +1,3 @@
-@import url("./colors.css");
 @import url("./typography.css");
 
 :root {
@@ -13,7 +12,7 @@
 }
 
 body {
-  background-color: var(--color-gray-900) !important;
+  background-color: var(--mui-palette-app-gray-900) !important;
 }
 
 @media (max-width: 768px) {

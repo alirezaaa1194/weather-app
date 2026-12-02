@@ -1,4 +1,4 @@
-import { Button, TextField } from "@mui/material";
+import { Button, Stack, TextField } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
@@ -8,7 +8,6 @@ import type { LoginFormValues } from "../../../types/auth.types";
 import { login } from "../../../services/auth.services";
 import { use } from "react";
 import { UserContext } from "@/contexts/userContext/userContext";
-import "./LoginForm.css";
 
 function LoginForm() {
   const { t } = useTranslation();
@@ -33,12 +32,31 @@ function LoginForm() {
   };
 
   return (
-    <form className="login-form" onSubmit={handleSubmit(onSubmit)}>
+    <Stack
+      component="form"
+      spacing={3}
+      onSubmit={handleSubmit(onSubmit)}
+      sx={{ width: "100%", flexGrow: 1, justifyContent: "space-between" }}
+    >
       <TextField placeholder={t("auth.enter_name")} {...register("username")} error={!!errors.username} helperText={errors.username?.message ? t("auth.usernameError") : " "} />
-      <Button type="submit" variant="contained" className="form-btn">
+      <Button
+        type="submit"
+        variant="contained"
+        sx={(theme) => ({
+          height: 42,
+          backgroundColor: theme.vars.palette.app.info,
+          color: "#fff",
+          fontSize: 15,
+          lineHeight: "26px",
+          letterSpacing: "0.4px",
+          "&:hover": {
+            backgroundColor: theme.vars.palette.app.info,
+          },
+        })}
+      >
         {t("auth.login")}
       </Button>
-    </form>
+    </Stack>
   );
 }
 
