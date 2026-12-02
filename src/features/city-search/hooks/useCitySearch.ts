@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { searchCities } from "../api/city-search.api";
-import type { AppLanguageType } from "../../../types";
+import type { AppLanguageType } from "@/types";
 
 export const useCitySearch = (searchValue: string) => {
   const { i18n } = useTranslation();

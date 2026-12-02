@@ -2,7 +2,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import { CartesianGrid, Tooltip, XAxis, YAxis, ResponsiveContainer, AreaChart, Area } from "recharts";
 import { useTranslation } from "react-i18next";
 import type { AppLanguageType } from "@/types";
-import { useTemperatureChart } from "./useTemperatureChart";
+import { useTemperatureChart } from "../../hooks/useTemperatureChart";
 import TemperatureChartLoding from "./state/TemperatureChartLoding";
 import ErrorAlert from "@/shared/components/ErrorAlert/ErrorAlert";
 
@@ -12,7 +12,7 @@ export default function TemperatureChart() {
   const { data = [], isPending, isError, refetch } = useTemperatureChart(i18n.resolvedLanguage as AppLanguageType);
 
   return (
-    <Stack spacing={4.5} sx={{ height: "100%" }}>
+    <Stack spacing={4.5} sx={{ height: "100%", overflow: "hidden" }}>
       <Typography
         component="h5"
         variant="h6"

@@ -1,8 +1,8 @@
 import { Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import { getWeatherIcon } from "../WeekSlider.services";
+import { getWeatherIcon } from "../../../services/week-slider.services";
 import WeekItemCard from "./WeekItemCard";
-import type { WeekTempItemProps } from "./WeekTempItem.types";
+import type { WeekTempItemProps } from "../../../types/week-temp-item.types";
 
 function WeekTempItem({ date, weatherCode, maxTemp, isToday }: WeekTempItemProps) {
   const { t, i18n } = useTranslation();

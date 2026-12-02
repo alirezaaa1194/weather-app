@@ -32,12 +32,7 @@ function LoginForm() {
   };
 
   return (
-    <Stack
-      component="form"
-      spacing={3}
-      onSubmit={handleSubmit(onSubmit)}
-      sx={{ width: "100%", flexGrow: 1, justifyContent: "space-between" }}
-    >
+    <Stack component="form" spacing={3} onSubmit={handleSubmit(onSubmit)} sx={{ width: "100%", flexGrow: 1, justifyContent: "space-between" }}>
       <TextField placeholder={t("auth.enter_name")} {...register("username")} error={!!errors.username} helperText={errors.username?.message ? t("auth.usernameError") : " "} />
       <Button
         type="submit"

@@ -12,15 +12,15 @@ function DashboardLayout({ children }: { children: React.ReactNode }) {
           flexGrow: 1,
           overflowY: "auto",
           width: "100%",
-          maxWidth: "var(--layout-max-width)",
-          margin: "0 auto",
-          padding: "28px var(--layout-padding-x)",
-          "@media (max-width:768px)": {
-            padding: "16px var(--layout-padding-x)",
+          m: "0 auto",
+          backgroundColor: (theme) => theme.vars.palette.app.gray[900],
+          p: {
+            xs: "16px",
+            lg: "28px var(--layout-padding-x)",
           },
         }}
       >
-        {children}
+        <Box sx={{ maxWidth: "var(--layout-max-width)", mx: "auto" }}>{children}</Box>
       </Box>
       <Footer />
     </Stack>

@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import appLogo from "/app-logo.png";
-import SettingDropdown from "@/features/setting-dropdown/SettingDropdown";
+import SettingDropdown from "@/features/setting-dropdown/components/SettingDropdown";
 import CitySearch from "@/features/city-search/components/CitySearch";
 
 function Header() {
@@ -12,6 +12,8 @@ function Header() {
       component="header"
       sx={{
         width: "100%",
+        position: "relative",
+        zIndex: 99,
         backgroundColor: (theme) => theme.vars.palette.app.gray[900],
         boxShadow: (theme) => `0px 4px 10px 0 ${theme.vars.palette.app.gray.a400}`,
       }}
@@ -23,11 +25,11 @@ function Header() {
           justifyContent: "space-between",
           width: "100%",
           maxWidth: "var(--layout-max-width)",
-          height: 80,
+          height: { xs: 60, lg: 80 },
           margin: "0 auto",
-          padding: "12px var(--layout-padding-x)",
-          "@media (max-width:768px)": {
-            height: 60,
+          padding: {
+            xs: "12px 16px",
+            lg: "12px var(--layout-padding-x)",
           },
         }}
       >
@@ -37,14 +39,10 @@ function Header() {
             src={appLogo}
             alt="weather app dashboard"
             sx={{
-              width: 56,
-              height: 56,
+              width: { xs: 40, lg: 56 },
+              height: { xs: 40, lg: 56 },
               borderRadius: "100%",
               objectFit: "cover",
-              "@media (max-width:768px)": {
-                width: 40,
-                height: 40,
-              },
             }}
           />
           <Typography
@@ -54,9 +52,7 @@ function Header() {
               color: (theme) => theme.vars.palette.app.gray[400],
               lineHeight: "150%",
               letterSpacing: "normal",
-              "@media (max-width:768px)": {
-                display: "none",
-              },
+              display: { xs: "none", lg: "block" },
             }}
           >
             {t("layout.header.brandTitle")}

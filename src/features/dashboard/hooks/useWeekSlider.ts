@@ -2,8 +2,8 @@ import { use } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { CityContext } from "@/contexts/cityContext/cityContext";
-import { getWeatherForecast } from "./WeekSlider.services";
-import { normalizeWeatherForecast } from "../../services/dashboard.services";
+import { getWeatherForecast } from "../services/week-slider.services";
+import { normalizeWeatherForecast } from "../services/dashboard.services";
 
 export const useWeatherForecast = () => {
   const { selectedCity } = use(CityContext);

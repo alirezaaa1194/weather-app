@@ -1,5 +1,6 @@
 import { createTheme } from "@mui/material/styles";
-
+import robotoFont from "@/assets/fonts/roboto/Roboto-Regular.ttf";
+import vazirmatnFont from "@/assets/fonts/vazirmatn/Vazirmatn.ttf";
 import type { AppLanguageType } from "@/types";
 import { LANGUAGE_CONFIG } from "@/shared/config/languages";
 
@@ -28,6 +29,10 @@ export interface AppPalette {
 }
 
 declare module "@mui/material/styles" {
+  interface BreakpointOverrides {
+    xxl: true;
+  }
+
   interface CssThemeVariables {
     enabled: true;
   }
@@ -40,6 +45,33 @@ declare module "@mui/material/styles" {
     app?: AppPalette;
   }
 }
+
+export const appBreakpoints = {
+  xs: 0,
+  sm: 360,
+  md: 640,
+  lg: 768,
+  xl: 900,
+  xxl: 1024,
+} as const;
+
+const fontFaces = `
+  @font-face {
+    font-family: "Vazirmatn";
+    src: url("${vazirmatnFont}") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Roboto";
+    src: url("${robotoFont}") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+`;
 
 const sharedAppPalette = {
   info: "#2196f3",
@@ -91,6 +123,9 @@ export const getAppTheme = (language: AppLanguageType) => {
   const { direction, fontFamily } = LANGUAGE_CONFIG[language];
 
   return createTheme({
+    breakpoints: {
+      values: appBreakpoints,
+    },
     cssVariables: {
       colorSchemeSelector: "class",
     },
@@ -113,6 +148,18 @@ export const getAppTheme = (language: AppLanguageType) => {
       fontFamily,
     },
     components: {
+      MuiCssBaseline: {
+        styleOverrides: fontFaces,
+      },
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderColor: sharedAppPalette.info,
+            },
+          },
+        },
+      },
       MuiStack: {
         defaultProps: {
           useFlexGap: true,

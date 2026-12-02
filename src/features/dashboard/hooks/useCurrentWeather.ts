@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { AppLanguageType } from "@/types";
-import { getCurrentWeather } from "./CurrentWeather.api";
+import { getCurrentWeather } from "../api/current-weather.api";
 import type { CityType } from "@/types";
 
 export const useCurrentWeather = (city: CityType | null, language: AppLanguageType) => {

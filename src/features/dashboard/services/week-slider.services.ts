@@ -1,5 +1,5 @@
 import { openMeteoForecastApi } from "@/shared/api/open-meteo";
-import type { WeatherForecastResponse } from "./WeekSlider.types";
+import type { WeatherForecastResponse } from "../types/week-slider.types";
 import cloudyThunderstormRain from "@/assets/images/Cloudy-thunderstorm-rain.png";
 import moonCloudFastWind from "@/assets/images/Moon-cloud-fast-wind.png";
 import rainy from "@/assets/images/Rainy.png";

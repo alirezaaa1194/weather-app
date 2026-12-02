@@ -3,8 +3,8 @@ import { getFromLocalStorage, setToLocalStorage } from "@/services/localStorage"
 import type { AppLanguageType } from "@/types";
 import { getCurrentCity, searchCities } from "../../city-search/api/city-search.api";
 import { openMeteoArchiveApi } from "../../../shared/api/open-meteo";
-import type { HistoricalWeatherResponse, TemperatureChartItem } from "../components/TemperatureChart/TemperatureChart.types";
-import type { WeatherForecastItem, WeatherForecastResponse } from "../components/WeekSlider/WeekSlider.types";
+import type { HistoricalWeatherResponse, TemperatureChartItem } from "../types/temperature-chart.types";
+import type { WeatherForecastItem, WeatherForecastResponse } from "../types/week-slider.types";
 
 export const initializeCity = async () => {
   const savedCity = getFromLocalStorage("current-city");

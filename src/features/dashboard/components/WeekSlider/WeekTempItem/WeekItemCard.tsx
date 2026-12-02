@@ -9,7 +9,7 @@ function WeekItemCard({ children }: { children: React.ReactNode }) {
         width: "100%",
         backgroundColor: (theme) => theme.vars.palette.app.gray[100],
         maxWidth: 104,
-        boxSizing:'border-box',
+        boxSizing: "border-box",
         borderRadius: 6,
         padding: "22px 16px",
         flexShrink: 0,

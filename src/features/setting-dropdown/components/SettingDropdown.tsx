@@ -1,20 +1,4 @@
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  Divider,
-  IconButton,
-  Menu,
-  MenuItem,
-  Stack,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-  useColorScheme,
-} from "@mui/material";
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, IconButton, Menu, MenuItem, Stack, ToggleButton, ToggleButtonGroup, Typography, useColorScheme } from "@mui/material";
 import { DarkModeOutlined, LightModeOutlined, LogoutOutlined, SettingsOutlined } from "@mui/icons-material";
 import type { Theme } from "@mui/material/styles";
 import { use, useState } from "react";
@@ -23,7 +7,7 @@ import type { AppLanguageType } from "@/types";
 import { changeLanguage } from "i18next";
 import { logout } from "@/features/auth/services/auth.services";
 import { useNavigate } from "react-router";
-import { UserContext } from "../../contexts/userContext/userContext";
+import { UserContext } from "@/contexts/userContext/userContext";
 
 const toggleButtonGroupSx = (theme: Theme) => ({
   width: "100%",

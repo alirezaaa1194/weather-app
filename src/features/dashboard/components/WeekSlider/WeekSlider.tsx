@@ -1,8 +1,9 @@
 import { Box } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { appBreakpoints } from "@/app/theme/theme";
 import WeekTempItem from "./WeekTempItem/WeekTempItem";
 import { useTranslation } from "react-i18next";
-import { useWeatherForecast } from "./useWeekSlider";
+import { useWeatherForecast } from "../../hooks/useWeekSlider";
 import WeekSliderLoading from "./state/WeekSliderLoading";
 import ErrorAlert from "@/shared/components/ErrorAlert/ErrorAlert";
 import "swiper/css";
@@ -21,13 +22,10 @@ export default function WeekSlider() {
       sx={{
         width: "100%",
         flex: "1 1 0",
+        minWidth: 0,
         minHeight: 0,
         overflow: "hidden",
         borderRadius: 6,
-        "& > .swiper": {
-          width: "100%",
-          height: "100%",
-        },
         "& .swiper-wrapper": {
           height: "100%",
         },
@@ -40,16 +38,17 @@ export default function WeekSlider() {
       <Swiper
         key={i18n.resolvedLanguage}
         dir={i18n.resolvedLanguage === "fa" ? "rtl" : "ltr"}
+        style={{ width: "100%", height: "100%" }}
         spaceBetween={18}
         breakpoints={{
-          0: { slidesPerView: 2.3 },
-          480: { slidesPerView: 3.1 },
-          640: { slidesPerView: 4.3 },
-          768: { slidesPerView: 5.5 },
-          860: { slidesPerView: 6.5 },
-          960: { slidesPerView: 7.5 },
-          1024: { slidesPerView: 10.3 },
-          1280: { slidesPerView: 11.2 },
+          [appBreakpoints.xs]: { slidesPerView: 2.3, spaceBetween: 18 },
+          480: { slidesPerView: 3.1, spaceBetween: 18 },
+          [appBreakpoints.md]: { slidesPerView: 4.3, spaceBetween: 18 },
+          [appBreakpoints.lg]: { slidesPerView: 5.5, spaceBetween: 18 },
+          860: { slidesPerView: 6.5, spaceBetween: 18 },
+          960: { slidesPerView: 7.5, spaceBetween: 18 },
+          [appBreakpoints.xxl]: { slidesPerView: 10.3, spaceBetween: 18 },
+          1280: { slidesPerView: 11.2, spaceBetween: 18 },
         }}
       >
         {isPending

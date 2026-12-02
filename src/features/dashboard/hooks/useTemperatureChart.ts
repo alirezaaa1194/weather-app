@@ -2,7 +2,7 @@ import { use } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CityContext } from "@/contexts/cityContext/cityContext";
 import type { AppLanguageType } from "@/types";
-import { getHistoricalWeather, getLast12MonthsRange, normalizeTemperatureChartData } from "../../services/dashboard.services";
+import { getHistoricalWeather, getLast12MonthsRange, normalizeTemperatureChartData } from "../services/dashboard.services";
 export const useTemperatureChart = (lang: AppLanguageType) => {
   const { selectedCity } = use(CityContext);
   const { startDate, endDate } = getLast12MonthsRange();

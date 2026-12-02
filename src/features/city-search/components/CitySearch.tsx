@@ -34,18 +34,12 @@ function CitySearch() {
           {...params}
           label={t("layout.header.search")}
           sx={{
-            width: 295,
-            "@media (max-width:768px)": {
-              width: 200,
-            },
+            width: { xs: 200, lg: 295 },
             "& .MuiOutlinedInput-root": {
               borderRadius: "4px",
             },
             "& .MuiOutlinedInput-notchedOutline": {
               borderColor: (theme) => theme.vars.palette.app.gray.a300,
-            },
-            "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline": {
-              borderColor: (theme) => theme.vars.palette.app.primary,
             },
             "& .MuiInputLabel-root.Mui-focused": {
               color: (theme) => theme.vars.palette.app.primary,

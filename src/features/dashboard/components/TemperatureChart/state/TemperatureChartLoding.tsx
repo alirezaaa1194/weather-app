@@ -18,9 +18,7 @@ function TemperatureChartLoding() {
             gap: 0.5,
             paddingTop: 1,
             "& > :nth-of-type(odd)": {
-              "@media (max-width:768px)": {
-                display: "none",
-              },
+              display: { xs: "none", lg: "block" },
             },
           }}
         >

@@ -17,7 +17,7 @@ function Footer() {
       }}
     >
       <Stack
-        direction="row"
+        direction={{ xs: "column-reverse", lg: "row" }}
         spacing={2}
         sx={{
           alignItems: "center",
@@ -26,20 +26,17 @@ function Footer() {
           maxWidth: "var(--layout-max-width)",
           minHeight: 106,
           margin: "0 auto",
-          padding: "28px var(--layout-padding-x)",
-          "@media (max-width:768px)": {
-            flexDirection: "column-reverse",
+          padding: {
+            xs: "28px 16px",
+            lg: "28px var(--layout-padding-x)",
           },
         }}
       >
         <Stack
-          direction="row"
+          direction={{ xs: "column", lg: "row" }}
           spacing={1.5}
           sx={{
             alignItems: "center",
-            "@media (max-width:768px)": {
-              flexDirection: "column",
-            },
           }}
         >
           <Box component="img" src={nadinSoftLogo} alt="nadin soft" sx={{ width: 50, height: 50, objectFit: "cover" }} />
@@ -49,14 +46,10 @@ function Footer() {
         </Stack>
 
         <Stack
-          direction="row"
-          spacing={5}
+          direction={{ xs: "column", lg: "row" }}
+          spacing={{ xs: 0.5, lg: 5 }}
           sx={{
             alignItems: "center",
-            "@media (max-width:768px)": {
-              flexDirection: "column",
-              gap: 0.5,
-            },
           }}
         >
           <Stack component="span" direction="row" spacing={0.5} sx={{ alignItems: "center", color: (theme) => theme.vars.palette.app.gray[400] }}>

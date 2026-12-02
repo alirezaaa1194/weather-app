@@ -5,33 +5,23 @@ function CurrentWeatherSummaryCard({ children }: { children: React.ReactNode }) 
     <Paper
       elevation={0}
       sx={{
-        height: 274,
+        height: { xs: "fit-content", md: "auto", xl: 274 },
+        minHeight: { xs: 240, xl: "auto" },
         backgroundColor: (theme) => theme.vars.palette.app.gray[200],
-        borderRadius: 6,
-        padding: "20px 24px",
+        borderRadius: { xs: "20px", md: 6 },
+        padding: {
+          xs: "14px 12px",
+          sm: "18px 16px",
+          md: "18px 20px",
+          xl: "20px 24px",
+        },
         display: "flex",
-        alignItems: "center",
+        flexDirection: { xs: "column-reverse", md: "row" },
+        alignItems: { xs: "stretch", md: "center" },
         justifyContent: "space-between",
-        gap: 2,
+        gap: { xs: 1.25, sm: 1.75, md: 2 },
         minWidth: 0,
         boxSizing: "border-box",
-        "@media (max-width:900px)": {
-          height: "auto",
-          minHeight: 240,
-          padding: "18px 20px",
-        },
-        "@media (max-width:640px)": {
-          flexDirection: "column-reverse",
-          alignItems: "stretch",
-          height: "fit-content",
-          gap: 1.75,
-          padding: "18px 16px",
-          borderRadius: "20px",
-        },
-        "@media (max-width:360px)": {
-          padding: "14px 12px",
-          gap: 1.25,
-        },
       }}
     >
       {children}

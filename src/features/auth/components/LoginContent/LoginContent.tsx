@@ -6,6 +6,8 @@ import LanguageSwitcher from "@/features/auth/components/LanguageSwitcher/Langua
 import { useTranslation } from "react-i18next";
 import LoginForm from "@/features/auth/components/LoginContent/LoginForm/LoginForm";
 
+const landscapeQuery = "@media (max-width:800px) and (orientation: landscape)";
+
 function LoginContent() {
   const { t } = useTranslation();
 
@@ -16,14 +18,9 @@ function LoginContent() {
         width: "100%",
         height: "100svh",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: { xs: "flex-start", lg: "center" },
+          backgroundColor: (theme) => theme.vars.palette.app.gray[900],
         padding: 3,
-        "@media (max-width:768px)": {
-          justifyContent: "flex-start",
-        },
-        "@media (max-width:800px) and (orientation: landscape)": {
-          padding: 3,
-        },
       }}
     >
       <title>{t("auth.title")}</title>
@@ -32,16 +29,13 @@ function LoginContent() {
         sx={{
           width: "100%",
           maxWidth: 960,
-          height: 560,
+          height: { xs: "50svh", lg: 560 },
           display: "flex",
           backgroundColor: (theme) => theme.vars.palette.app.gray.a200,
           borderRadius: "12px",
           boxShadow: "0 4px 8px rgba(0, 0, 0, 0.25)",
           overflow: "hidden",
-          "@media (max-width:768px)": {
-            height: "50svh",
-          },
-          "@media (max-width:800px) and (orientation: landscape)": {
+          [landscapeQuery]: {
             height: "100svh",
           },
         }}
@@ -49,20 +43,16 @@ function LoginContent() {
         <Stack
           sx={{
             flexGrow: 1,
-            maxWidth: 506,
+            maxWidth: { xs: "100%", lg: "50%", xxl: 506 },
             height: "100%",
-            padding: "102px 60px",
+            padding: {
+              xs: "20px",
+              lg: "102px 20px",
+              xxl: "102px 60px",
+            },
             alignItems: "center",
             justifyContent: "center",
-            "@media (max-width:1024px)": {
-              maxWidth: "50%",
-              padding: "102px 20px",
-            },
-            "@media (max-width:768px)": {
-              padding: "20px",
-              maxWidth: "100%",
-            },
-            "@media (max-width:800px) and (orientation: landscape)": {
+            [landscapeQuery]: {
               padding: "20px",
             },
           }}
@@ -77,15 +67,10 @@ function LoginContent() {
         <Box
           sx={{
             flexGrow: 1,
-            maxWidth: 454,
+            maxWidth: { xs: "100%", lg: "50%", xxl: 454 },
             backgroundColor: (theme) => theme.vars.palette.app.gray.a100,
             position: "relative",
-            "@media (max-width:1024px)": {
-              maxWidth: "50%",
-            },
-            "@media (max-width:768px)": {
-              display: "none",
-            },
+            display: { xs: "none", lg: "block" },
           }}
         >
           <Box
@@ -97,10 +82,8 @@ function LoginContent() {
               filter: "drop-shadow(-12px 51px 32px rgba(18, 6, 67, 0.4))",
               top: 56,
               right: 44,
-              "@media (max-width:1024px)": {
-                width: 160,
-                height: 160,
-              },
+              width: { xs: 160, xxl: "auto" },
+              height: { xs: 160, xxl: "auto" },
             }}
           />
           <Box
@@ -114,10 +97,8 @@ function LoginContent() {
               bottom: 0,
               margin: "auto 0",
               left: 35,
-              "@media (max-width:1024px)": {
-                width: 160,
-                height: 160,
-              },
+              width: { xs: 160, xxl: "auto" },
+              height: { xs: 160, xxl: "auto" },
             }}
           />
           <Box
@@ -129,10 +110,8 @@ function LoginContent() {
               filter: "drop-shadow(-12px 51px 32px rgba(18, 6, 67, 0.4))",
               bottom: 56,
               right: 44,
-              "@media (max-width:1024px)": {
-                width: 160,
-                height: 160,
-              },
+              width: { xs: 160, xxl: "auto" },
+              height: { xs: 160, xxl: "auto" },
             }}
           />
         </Box>

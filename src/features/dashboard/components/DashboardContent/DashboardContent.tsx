@@ -8,26 +8,13 @@ function DashboardContent() {
   const { t } = useTranslation();
 
   return (
-    <Stack
-      spacing={3.5}
-      sx={{
-        "@media (max-width:768px)": {
-          gap: 2,
-        },
-      }}
-    >
+    <Stack spacing={{ xs: 2, lg: 3.5 }}>
       <title>{t("dashboard.title")}</title>
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: "607fr 744fr",
-          gap: "41px",
-          "@media (max-width:1024px)": {
-            gridTemplateColumns: "1fr",
-          },
-          "@media (max-width:768px)": {
-            gap: 2,
-          },
+          gridTemplateColumns: { xs: "1fr", xxl: "607fr 744fr" },
+          gap: { xs: 2, lg: "41px" },
         }}
       >
         <CurrentWeatherSummary />
